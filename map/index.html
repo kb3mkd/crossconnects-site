@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road map | Networking Fundamentals</title><meta name="description" content="The Networking Fundamentals course as a road map: sixty stops across ten regions, with a progress tracker.">
+<link rel="icon" href="/logo.png"><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="wrap"><a href="/"><img src="/logo.png" alt="CrossConnects"></a>
+<nav><a href="/#episodes">Episodes</a><a href="/map/">Road map</a><a href="/outline/">Outline</a><a href="https://www.youtube.com/@crossconnects">YouTube</a></nav></div></header>
+<main class="wrap"><style>
+:root{--gold:#f4d03f}
+
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 18px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}.stat b{font-size:22px;color:var(--org);display:block;line-height:1.1}.stat span{color:var(--mute);font-size:14px}
+.mapbox{background:radial-gradient(ellipse at 30% 20%,#18305a,#0b1626 70%);border:1px solid var(--line);border-radius:22px;padding:8px;position:relative}
+svg{width:100%;height:auto;display:block}
+.region-name{font:700 18px "Space Grotesk",Inter,sans-serif;fill:#f4f6f8}.region-sec{font:600 11px Inter,sans-serif;fill:#c3ccd6;letter-spacing:.06em;text-transform:uppercase}
+.stop{cursor:pointer;transition:r .15s}.stop:hover{stroke-width:5}
+.tip{position:absolute;pointer-events:none;background:#0b1626;border:1px solid var(--teal);border-radius:10px;padding:6px 12px;font-size:15px;display:none;max-width:280px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin:12px 4px}.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+h2{margin:36px 0 6px}.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}.rc h3{margin:0;font-size:19px}.rc .sec{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.rc ol{list-style:none;margin:8px 0 0;padding:0}.rc li{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:15px}.rc li.soon{color:#6b7f9e}
+.rc input{accent-color:var(--gold);width:17px;height:17px}.rc .n{color:var(--org);font-weight:700;min-width:28px}
+.badge{float:right;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:#0b1626;color:#6b7f9e;border:1px solid var(--line)}.badge.on{background:var(--gold);color:#0f1b2d;border-color:var(--gold)}
+.note{color:var(--mute);font-size:14px;margin-top:22px}footer{border-top:1px solid var(--line);margin-top:50px;padding:22px 0;color:var(--mute);font-size:14px}
+
+</style>
+
+<section class="hero"><span class="tag">Road map</span><h1>The road from cable to firewall</h1><p class="lead">Sixty stops across ten regions, from the Trailhead to the Summit. Lit stops are open, so click one to watch it. Tick off what you've finished and your path fills in.</p></section>
+<div class="stats"><div class="stat"><b id="sDone">0</b><span>stops traveled</span></div><div class="stat"><b id="sOpen">0</b><span>stops open so far</span></div><div class="stat"><b id="sBadge">0 / 10</b><span>regions earned</span></div><div class="stat"><b id="sHere">–</b><span>you are here</span></div></div>
+<div class="mapbox"><svg id="map" viewBox="0 0 1200 760"></svg><div class="tip" id="tip"></div></div>
+<div class="legend"><span><i style="background:#f4d03f"></i>traveled</span><span><i style="background:#2ec4b6"></i>open</span><span><i style="background:#ff9f1c;box-shadow:0 0 0 3px rgba(255,159,28,.35)"></i>newest stop</span><span><i style="background:#3a5378"></i>coming soon</span></div>
+<h2>Your journey</h2>
+<div class="regions" id="regions"></div>
+<p class="note">Your progress is kept in this browser only. Nothing is sent anywhere, and there's no account. At the Summit: the final exam and a certificate of completion (opens April 21, 2027).</p>
+
+<script>
+
+const D = {"titles": {"1": "How Networks Work", "2": "Network Models and Layers", "3": "Binary, Hex, and Number Systems", "4": "Network Types and Topologies", "5": "Building Your Networking Lab", "6": "Copper Cabling: Twisted Pair and Categories", "7": "Connectors, Pinouts, and Crimping", "8": "Fiber Optics", "9": "Power over Ethernet", "10": "Structured Cabling", "11": "Testing and Troubleshooting the Physical Layer", "12": "Ethernet Frames and MAC Addresses", "13": "How Switches Learn and Forward", "14": "First Switch Configuration", "15": "VLANs", "16": "Trunking and 802.1Q", "17": "Inter-VLAN Routing", "18": "Spanning Tree Protocol", "19": "Rapid Spanning Tree and STP Tuning", "20": "EtherChannel", "21": "Securing a Switch", "22": "IPv4 Addresses", "23": "Private, Public, and Special Addresses", "24": "Subnet Masks and CIDR", "25": "Subnetting Fast", "26": "IPv6 Basics", "27": "How Routers Decide", "28": "First Router Configuration", "29": "Static Routes", "30": "Default Routes and Floating Statics", "31": "Dynamic Routing Concepts", "32": "OSPF Fundamentals", "33": "Configuring Single-Area OSPF", "34": "Multi-Area OSPF and Troubleshooting", "35": "First-Hop Redundancy", "36": "BGP: A First Look", "37": "The Transport Layer and Port Numbers", "38": "TCP: The Three-Way Handshake", "39": "TCP Reliability", "40": "TCP Flow Control and Windowing", "41": "UDP and When to Choose It", "42": "Reading TCP and UDP in Wireshark", "43": "DHCP", "44": "DNS", "45": "NAT and PAT", "46": "Network Time and Logging", "47": "Network Monitoring with SNMP", "48": "Radio Basics", "49": "802.11 Standards and Wi-Fi Generations", "50": "Access Points, SSIDs, and Controllers", "51": "Wi-Fi Security", "52": "Planning Wi-Fi Coverage", "53": "Troubleshooting Wi-Fi", "54": "Security Fundamentals", "55": "Access Control Lists", "56": "How Firewalls Work", "57": "Building a Firewall Policy", "58": "VPNs", "59": "A Troubleshooting Method", "60": "Capstone: Design and Build a Complete Network"}, "released": 8, "regions": [{"name": "The Trailhead", "sec": "Foundations", "a": 1, "b": 5, "col": "#5b8def"}, {"name": "The Copper Roads", "sec": "Cabling", "a": 6, "b": 11, "col": "#c77b3a"}, {"name": "The Frame Markets", "sec": "Switching", "a": 12, "b": 21, "col": "#2ec4b6"}, {"name": "The Address Hills", "sec": "IP addressing and subnetting", "a": 22, "b": 26, "col": "#9be22d"}, {"name": "The Crossroads Kingdoms", "sec": "Routing", "a": 27, "b": 36, "col": "#ff9f1c"}, {"name": "The Courier Guild", "sec": "TCP and UDP", "a": 37, "b": 42, "col": "#e05d8c"}, {"name": "The Keepers' Halls", "sec": "Core services", "a": 43, "b": 47, "col": "#8a7bd8"}, {"name": "The Open Air", "sec": "Wi-Fi", "a": 48, "b": 53, "col": "#7fd6ff"}, {"name": "The Wall Wardens", "sec": "Firewalls and security", "a": 54, "b": 58, "col": "#ff6b5a"}, {"name": "The Summit", "sec": "Wrap-up", "a": 59, "b": 60, "col": "#f4d03f"}]};
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("map");
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+let done = {}; try { done = JSON.parse(localStorage.getItem("cc_done") || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem("cc_done", JSON.stringify(done)); } catch (e) {} };
+// layout: wide = two rows of five regions; narrow (phones) = one column, the road winding down
+let R, segs, pos, travel, stops;
+const tip = document.getElementById("tip");
+function layout() {
+  svg.innerHTML = ""; const narrow = window.innerWidth < 700;
+  svg.setAttribute("viewBox", narrow ? "0 0 420 2380" : "0 0 1200 760");
+  const RX = [125, 362, 600, 838, 1075];
+  R = D.regions.map((r, i) => narrow ? { ...r, x: 210, y: 130 + i * 230 } : { ...r, x: i < 5 ? RX[i] : RX[9 - i], y: i < 5 ? 210 : 560 });
+  R.forEach((r, i) => {
+    if (narrow) {
+      el("rect", { x: 20, y: r.y - 105, width: 380, height: 210, rx: 26, fill: r.col, "fill-opacity": .10, stroke: r.col, "stroke-opacity": .35, "stroke-width": 2, "stroke-dasharray": "6 6" });
+      const t = el("text", { x: 36, y: r.y - 78, class: "region-name", style: "font-size:16px" }); t.textContent = r.name.replace(/^The /, "");
+      const s2 = el("text", { x: 36, y: r.y - 60, class: "region-sec", style: "font-size:10px" }); s2.textContent = r.sec;
+    } else {
+      el("ellipse", { cx: r.x, cy: r.y, rx: 112, ry: 150, fill: r.col, "fill-opacity": .10, stroke: r.col, "stroke-opacity": .35, "stroke-width": 2, "stroke-dasharray": "6 6" });
+      const t = el("text", { x: r.x, y: r.y + (i < 5 ? -118 : 136), "text-anchor": "middle", class: "region-name" }); t.textContent = r.name;
+      const s2 = el("text", { x: r.x, y: r.y + (i < 5 ? -96 : 158), "text-anchor": "middle", class: "region-sec" }); s2.textContent = r.sec;
+    }
+  });
+  if (!narrow) el("path", { d: "M95,500 L125,432 L140,458 L155,432 L185,500 Z", fill: "#f4d03f", "fill-opacity": .18, stroke: "#f4d03f", "stroke-opacity": .5 });
+  else el("path", { d: "M330,2260 L360,2200 L372,2222 L384,2200 L410,2260 Z", fill: "#f4d03f", "fill-opacity": .18, stroke: "#f4d03f", "stroke-opacity": .5 });
+  segs = R.map((r, i) => {
+    let d;
+    if (narrow) { const w = (i % 2 ? 1 : -1) * 70; d = `M300,${r.y - 60} C${300 + w},${r.y - 20} ${300 - w},${r.y + 40} 300,${r.y + 90}`; }
+    else { const dir = i < 5 ? 1 : -1, x0 = r.x - 100 * dir, x1 = r.x + 100 * dir, w = (i % 2 ? 1 : -1) * 55;
+           d = `M${x0},${r.y} C${r.x - 40 * dir},${r.y + w} ${r.x + 40 * dir},${r.y - w} ${x1},${r.y}`; }
+    return el("path", { d, fill: "none", stroke: "#3a5378", "stroke-width": 10, "stroke-linecap": "round" });
+  });
+  for (let i = 0; i < 9; i++) {
+    const a = segs[i].getPointAtLength(segs[i].getTotalLength()), b = segs[i + 1].getPointAtLength(0);
+    if (!narrow && i === 4) el("path", { d: `M${a.x},${a.y} C${a.x + 22},${a.y + 60} ${b.x + 22},${b.y - 60} ${b.x},${b.y}`, fill: "none", stroke: "#3a5378", "stroke-width": 10, "stroke-linecap": "round" });
+    else el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#3a5378", "stroke-width": 10, "stroke-linecap": "round" });
+  }
+  travel = el("g", {}); stops = el("g", {}); pos = {};
+  R.forEach((r, i) => { const p = segs[i], L = p.getTotalLength(), n = r.b - r.a + 1;
+    for (let e = r.a; e <= r.b; e++) { const t = n === 1 ? .5 : (e - r.a) / (n - 1); pos[e] = p.getPointAtLength(L * (.06 + .88 * t)); } });
+}
+function draw() {
+  travel.innerHTML = ""; stops.innerHTML = "";
+  // traveled path: gold line between consecutive ticked stops
+  for (let e = 1; e < 60; e++) if (done[e] && done[e + 1]) el("line", { x1: pos[e].x, y1: pos[e].y, x2: pos[e + 1].x, y2: pos[e + 1].y, stroke: "#f4d03f", "stroke-width": 6, "stroke-linecap": "round" }, travel);
+  let here = 0; for (let e = 1; e <= D.released; e++) if (!done[e]) { here = e; break; }
+  for (let e = 1; e <= 60; e++) {
+    const open = e <= D.released, newest = e === D.released, c = done[e] ? "#f4d03f" : newest ? "#ff9f1c" : open ? "#2ec4b6" : "#3a5378";
+    if (e === here) { const g = el("circle", { cx: pos[e].x, cy: pos[e].y, r: 20, fill: "none", stroke: "#ff9f1c", "stroke-width": 3 }, stops); el("animate", { attributeName: "r", values: "14;22;14", dur: "1.8s", repeatCount: "indefinite" }, g); }
+    const s = el("circle", { cx: pos[e].x, cy: pos[e].y, r: open ? 11 : 8, fill: c, stroke: "#0b1626", "stroke-width": 3, class: "stop" }, stops);
+    if (open) { const t = el("text", { x: pos[e].x, y: pos[e].y + 4, "text-anchor": "middle", style: "font:700 10px Inter;fill:#0f1b2d;pointer-events:none" }, stops); t.textContent = e; }
+    s.addEventListener("mousemove", ev => { const b = svg.parentNode.getBoundingClientRect(); tip.style.display = "block"; tip.style.left = (ev.clientX - b.left + 14) + "px"; tip.style.top = (ev.clientY - b.top + 14) + "px";
+      tip.innerHTML = `<b style="color:#ff9f1c">Episode ${e}</b><br>${D.titles[e]}${open ? "" : "<br><span style='color:#6b7f9e'>coming soon</span>"}`; });
+    s.addEventListener("mouseleave", () => tip.style.display = "none");
+    if (open) s.addEventListener("click", () => location.href = "/episodes/" + e + "/");
+  }
+  const nd = Object.keys(done).filter(k => done[k]).length, badges = R.filter(r => { for (let e = r.a; e <= r.b; e++) if (!done[e]) return false; return true; }).length;
+  document.getElementById("sDone").textContent = nd; document.getElementById("sOpen").textContent = D.released;
+  document.getElementById("sBadge").textContent = badges + " / 10"; document.getElementById("sHere").textContent = here ? "Ep " + here : "caught up";
+  R.forEach((r, i) => { const all = (() => { for (let e = r.a; e <= r.b; e++) if (!done[e]) return false; return true; })(); const b = document.getElementById("b" + i); b.className = "badge" + (all ? " on" : ""); b.textContent = all ? "region earned" : "badge"; });
+}
+layout();
+const box = document.getElementById("regions");
+R.forEach((r, i) => {
+  const c = document.createElement("div"); c.className = "rc"; c.style.borderTop = "4px solid " + r.col;
+  let h = `<span class="badge" id="b${i}">badge</span><h3>${r.name}</h3><div class="sec">${r.sec} · episodes ${r.a}–${r.b}</div><ol>`;
+  for (let e = r.a; e <= r.b; e++) { const open = e <= D.released;
+    h += `<li class="${open ? "" : "soon"}"><input type="checkbox" data-e="${e}" ${done[e] ? "checked" : ""} ${open ? "" : "disabled"}><span class="n">${e}</span>${open ? `<a href="/episodes/${e}/">${D.titles[e]}</a>` : D.titles[e]}</li>`; }
+  c.innerHTML = h + "</ol>"; box.appendChild(c);
+});
+box.addEventListener("change", ev => { const e = ev.target.dataset.e; if (!e) return; done[e] = ev.target.checked; save(); draw(); });
+draw();
+
+</script>
+</main>
+<footer><div class="wrap">Networking Fundamentals on CrossConnects · a free 60-episode course from cables to firewalls · crossconnects.com</div></footer>
+</body></html>

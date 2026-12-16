@@ -32,4 +32,4 @@ code,.cmd{font-family:Consolas,"Cascadia Mono",monospace;background:#0b1626;bord
 details{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-top:14px}
 summary{cursor:pointer;font-weight:700;color:var(--org)}
 footer{border-top:1px solid var(--line);margin-top:70px;padding:26px 0;color:var(--mute);font-size:15px}
-@media(max-width:640px){ol.ch{columns:1}header nav{gap:12px;font-size:15px}table.out td.l{display:none}}
+@media(max-width:640px){ol.ch{columns:1}header nav{gap:10px;font-size:14px;white-space:nowrap}header nav a:first-child{display:none}header img{height:28px}table.out td.l{display:none}}
